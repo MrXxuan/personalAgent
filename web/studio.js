@@ -250,10 +250,11 @@ async function exportSketch(s,op){
      check();
      if(!audio?.durations?.length||audio.durations.length!==d.scenes.length)throw Error('本机旁白未生成，请检查语音或选择纯字幕。');
      d.duration=audio.durations;d.seconds=d.duration.reduce((a,b)=>a+b,0);
+     d.timed=true;refreshFilmTiming(s);
      if(audio.voice==='system'&&d.voice!=='system')voiceNote='已使用系统语音。';
      progress.hidden=true
     }
-    begun=await desktop.postMessage({op:'studioMovieBegin',id:String(d.seconds),data:narrated?'narrated':''});
+    begun=await desktop.postMessage({op:'studioMovieBegin',id:String(d.seconds),data:narrated?'narrated':film?'film':''});
     if(!begun){studioMessage(s,'已取消导出。');return}
    }else{
     format=['video/webm;codecs=vp9','video/webm','video/mp4'].find(f=>window.MediaRecorder?.isTypeSupported(f));
@@ -303,6 +304,6 @@ async function exportSketch(s,op){
   if(recorder?.state==='recording')recorder.stop();
   stream?.getTracks().forEach(t=>t.stop());
   s.exportPlayer?.dispose();s.exportPlayer=null;s.exporting=false;progress.hidden=true;
-  if(studioLive===s){studioLock(s);if(wasPlaying)film?playFilm(s):playSketch(s)}
+  if(studioLive===s){studioLock(s);if(film)seekFilm(s,0);if(wasPlaying)film?playFilm(s):playSketch(s)}
  }
 }

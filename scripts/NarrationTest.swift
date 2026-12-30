@@ -18,20 +18,38 @@ struct NarrationTest {
     }
 
     static func main() async throws {
+        if CommandLine.arguments.dropFirst().first == "-I" {
+            try mockWorker()
+            return
+        }
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
         try FileManager.default.createDirectory(at:root,withIntermediateDirectories:false)
         defer { try? FileManager.default.removeItem(at:root) }
         let f = root.appendingPathComponent("studio.mp4")
         let unavailable = StudioNarrator(script:nil,root:root)
-        for invalid in ["[]", #"["只有一段"]"#, #"["一",""]"#, #"["一","二","三","四","五","六","七"]"#] {
+        let tooMany = String(decoding:try JSONEncoder().encode(Array(repeating:"段",count:61)),as:UTF8.self)
+        for invalid in ["[]", #"["一",""]"#, tooMany, "[\""+String(repeating:"长",count:81)+"\"]"] {
             precondition((try? unavailable.synthesize(voice:"system",json:invalid)) == nil)
         }
         let tone: [Float] = (0..<12_000).map { 0.3 * sin(Float($0) * 0.1) }
         let test = try StudioNarration(clips:[tone,tone+tone+tone],voice:"test")
-        precondition(test.durations == [1,2] && test.samples.count == 72_000)
+        let single = try StudioNarration(clips:[tone],voice:"test")
+        precondition(single.durations == [1] && single.samples[0..<tone.count].elementsEqual(tone))
+        precondition(test.durations == [1,2] && test.sampleCount == 72_000)
         precondition((try? StudioNarration(clips:[tone,[0]],voice:"test")) == nil)
         precondition((try? StudioMovie(url:f,seconds:2,narration:test)) == nil)
         precondition((try? StudioMovie(url:f,seconds:31)) == nil)
+        precondition((try? StudioMovie(url:f,seconds:1201,film:true)) == nil)
+        let long = try longSpeech(root:root)
+        precondition(long.durations == Array(repeating:3,count:60))
+        precondition(long.sampleCount == 180 * StudioNarration.rate)
+        print("PASS 60 scenes, 180 seconds of simulated speech")
+        // Exercise the full length allowance without rendering thousands of frames.
+        let silent = try StudioMovie(url:f,seconds:1200,film:true)
+        silent.cancel()
+        let extended = try StudioMovie(url:f,seconds:180,narration:long)
+        try extended.append(index:"0",jpeg:jpeg())
+        extended.cancel()
         let movie = try StudioMovie(url:f,seconds:3,narration:test)
         movie.cancel()
         let contents = try FileManager.default.contentsOfDirectory(atPath:root.path)
@@ -49,6 +67,39 @@ struct NarrationTest {
         }
     }
 
+    // A pipe-only stand-in for the model. Reading the next command after
+    // emitting audio also detects blocking when a long input fills stdin.
+    static func mockWorker() throws {
+        let samples = [Float](repeating:0.1,count:StudioNarration.rate*2)
+        let pcm = samples.withUnsafeBytes { Data($0).base64EncodedString() }
+        while let line = readLine() {
+            let fields = try JSONSerialization.jsonObject(with:Data(line.utf8)) as! [String:Any]
+            let id = fields["id"] as! Int
+            let response = "{\"id\":\(id),\"event\":\"audio\",\"hz\":24000,\"pcm\":\"\(pcm)\"}\n" +
+                "{\"id\":\(id),\"event\":\"done\"}\n"
+            try FileHandle.standardOutput.write(contentsOf:Data(response.utf8))
+        }
+    }
+
+    static func longSpeech(root: URL) throws -> StudioNarration {
+        let model = root.appendingPathComponent("simulated")
+        let fm = FileManager.default
+        try fm.createDirectory(at:model.appendingPathComponent("model/speech_tokenizer"),withIntermediateDirectories:true)
+        defer { try? fm.removeItem(at:model) }
+        try fm.createDirectory(at:model.appendingPathComponent("venv/bin"),withIntermediateDirectories:true)
+        for path in ["config.json","model.safetensors","speech_tokenizer/model.safetensors"] {
+            try Data().write(to:model.appendingPathComponent("model/"+path))
+        }
+        let binary = URL(fileURLWithPath:CommandLine.arguments[0]).standardizedFileURL
+        try fm.createSymbolicLink(at:model.appendingPathComponent("venv/bin/python"),withDestinationURL:binary)
+        let lines = Array(repeating:String(repeating:"讲",count:80),count:60)
+        let json = String(decoding:try JSONEncoder().encode(lines),as:UTF8.self)
+        let stopped = StudioNarrator(script:binary,root:model)
+        stopped.cancel()
+        precondition((try? stopped.synthesize(voice:"qwen:Serena",json:json)) == nil)
+        return try StudioNarrator(script:binary,root:model).synthesize(voice:"qwen:Serena",json:json)
+    }
+
     static func verify(_ track: StudioNarration, file: URL) async throws {
         let seconds = track.durations.reduce(0,+)
         let movie = try StudioMovie(url:file,seconds:seconds,narration:track)
@@ -56,9 +107,10 @@ struct NarrationTest {
         for n in 0..<(seconds*24) {
             try autoreleasepool { try movie.append(index:String(n),jpeg:frame) }
         }
-        let done = DispatchSemaphore(value:0)
-        try movie.finish { done.signal() }
-        precondition(done.wait(timeout:.now()+20) == .success)
+        try await withCheckedThrowingContinuation { (done:CheckedContinuation<Void,Error>) in
+            do { try movie.finish { done.resume() } }
+            catch { done.resume(throwing:error) }
+        }
         try movie.publish()
         let asset = AVURLAsset(url:file)
         let duration = try await asset.load(.duration)
@@ -91,7 +143,7 @@ struct NarrationTest {
             pcm.append(contentsOf:chunk)
         }
         precondition(reader.status == .completed)
-        precondition(abs(pcm.count - track.samples.count) <= 1024)
+        precondition(abs(pcm.count - track.sampleCount) <= 1024)
         var offset = 0
         for duration in track.durations {
             let next = offset + duration * StudioNarration.rate

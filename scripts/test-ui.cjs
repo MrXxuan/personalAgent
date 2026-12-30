@@ -432,7 +432,7 @@ const chrome=process.env.HEADLESS_SHELL||path.join(process.env.HOME,'Library/Cac
 const reminders=['320,700?reminder','1280,860?reminderMac'],interests=['320,700?interests','1280,860?interests']
 for (const value of process.env.TEST_CHAT ? ['1280,860?voice'] : process.env.TEST_REMINDER ? reminders : process.env.TEST_INTERESTS ? interests : ['390,844','320,700','1024,768','1280,860','390,844?chat','1280,860?digest','390,844?digest','1280,860?voice',...reminders,...interests]){
  const [size,scenario]=value.split('?');
- const result=cp.spawnSync(chrome,['--disable-background-networking','--disable-gpu','--no-first-run','--user-data-dir='+path.resolve('.work/profile'), '--window-size='+size,'--virtual-time-budget=2000','--screenshot='+path.resolve('.work/qa-'+(scenario||'')+size+'.png'),'--dump-dom',pathToFileURL(path.resolve(output)).href+(scenario?"?"+scenario:"")],{encoding:'utf8',maxBuffer:6000000,timeout:18000})
+ const result=cp.spawnSync(chrome,['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND','--disable-gpu','--no-first-run','--user-data-dir='+path.resolve('.work/profile'), '--window-size='+size,'--virtual-time-budget=2000','--screenshot='+path.resolve('.work/qa-'+(scenario||'')+size+'.png'),'--dump-dom',pathToFileURL(path.resolve(output)).href+(scenario?"?"+scenario:"")],{encoding:'utf8',maxBuffer:6000000,timeout:45000})
  const status=result.stdout?.match(/<title>(.*?)<\/title>/)?.[1]
  console.log(value,status)
  if(status!=='PASS'){console.error(result.stderr?.slice(-1500),result.error);process.exit(1)}

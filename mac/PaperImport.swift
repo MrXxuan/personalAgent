@@ -29,7 +29,7 @@ enum PaperImport {
         }
         let panel = NSOpenPanel()
         panel.title = "选择本地论文"
-        panel.message = "支持文字版 PDF、TXT 和 Markdown 文档，最多提取前 12000 个字。"
+        panel.message = "支持文字版 PDF、TXT 和 Markdown 文档，长文将从前 12 万字中节选，最多预览 12000 字。"
         panel.allowedContentTypes = extensions.compactMap { UTType(filenameExtension: $0) }
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
@@ -44,7 +44,7 @@ enum PaperImport {
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
                 do {
-                    let doc = try read(url)
+                    let doc = try read(url, maxScalars:120_000)
                     DispatchQueue.main.async { reply(doc.reply, nil) }
                 } catch {
                     // Never forward a system error that could include a local path.
@@ -57,7 +57,7 @@ enum PaperImport {
 
     // Only the native file picker supplies this URL. PDFKit reads the selected
     // bytes directly, without loading a web view, links or external resources.
-    static func read(_ url: URL) throws -> Document {
+    static func read(_ url: URL, maxScalars:Int = 12_000) throws -> Document {
         let ext = url.pathExtension.lowercased()
         guard url.isFileURL, url.host?.isEmpty != false, extensions.contains(ext) else {
             throw Failure("请选择本地 PDF、TXT 或 MD 文件。")
@@ -78,7 +78,7 @@ enum PaperImport {
         }
         let title = url.deletingPathExtension().lastPathComponent
             .components(separatedBy: .newlines).joined(separator: " ")
-        var body = TextBuffer()
+        var body = TextBuffer(maxScalars)
         var pages = 0
         if ext == "pdf" {
             guard data.prefix(1024).range(of: Data("%PDF-".utf8)) != nil,
@@ -121,7 +121,8 @@ enum PaperImport {
     private struct TextBuffer {
         var text = ""
         var truncated = false
-        private var remaining = 12_000
+        private var remaining: Int
+        init(_ limit: Int) { remaining = min(120_000, max(1,limit)) }
 
         mutating func append(_ raw: String) throws {
             let part = raw.trimmingCharacters(in: .whitespacesAndNewlines)

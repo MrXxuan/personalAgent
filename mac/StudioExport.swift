@@ -58,14 +58,17 @@ final class StudioMovie {
     private var next = 0
     private let width = 960, height = 540
 
-    init(url: URL, seconds: Int, narration: StudioNarration? = nil) throws {
-        if let narration {
-            guard (1...120).contains(seconds), seconds == narration.durations.reduce(0,+) else {
-                throw StudioError("讲解时长与声音不一致，请重新配音。")
-            }
-        } else if !(1...30).contains(seconds) { throw StudioError("时长应为 1 到 30 秒。") }
+    init(url: URL, seconds: Int, narration: StudioNarration? = nil, film: Bool = false) throws {
+        let maximum = film || narration != nil ? StudioNarration.maxSeconds : 30
+        guard (1...maximum).contains(seconds) else { throw StudioError("时长应为 1 到 \(maximum) 秒。") }
+        if let narration, seconds != narration.durations.reduce(0,+) {
+            throw StudioError("讲解时长与声音不一致，请重新配音。")
+        }
         frames = seconds * 24
-        output = try StudioDestination(url,ext:"mp4")
+        let destination = try StudioDestination(url,ext:"mp4")
+        var started = false
+        defer { if !started { destination.discard() } }
+        output = destination
         writer = try AVAssetWriter(outputURL:output.staging,fileType:.mp4)
         input = AVAssetWriterInput(mediaType:.video,outputSettings:[
             AVVideoCodecKey:AVVideoCodecType.h264, AVVideoWidthKey:width, AVVideoHeightKey:height,
@@ -85,6 +88,7 @@ final class StudioMovie {
         } else { audio = nil }
         guard writer.startWriting() else { throw StudioError("无法创建 MP4，请检查保存位置和可用空间。") }
         writer.startSession(atSourceTime:.zero)
+        started = true
     }
 
     func append(index: String, jpeg: String) throws {
@@ -234,12 +238,14 @@ final class StudioExport {
         let begin = op == "studioMovieBegin"
         let seconds = Int(id) ?? 0
         let narrated = begin && encoded == "narrated"
+        let film = narrated || (begin && encoded == "film")
+        let validMovie = (film || encoded.isEmpty) && (1...(film ? StudioNarration.maxSeconds : 30)).contains(seconds)
         guard !narrated || narration?.durations.reduce(0,+) == seconds else {
             narration = nil
             reply(nil,"请重新生成配音，再按实际分镜时长导出。");return
         }
         if !narrated { narration = nil }
-        guard begin ? (1...(narrated ? 120 : 30)).contains(seconds) : op == "studioSave",
+        guard begin ? validMovie : op == "studioSave",
               let (name,ext) = formats[begin ? "mp4" : id], let type = UTType(filenameExtension:ext) else {
             reply(nil,"不支持的格式或时长。");return
         }
@@ -248,7 +254,7 @@ final class StudioExport {
             reply(nil,"导出内容为空或文件过大，请缩短内容后重试。");return
         }
         let picker = NSSavePanel()
-        picker.nameFieldStringValue = (narrated ? "小橘讲解" : name)+"."+ext
+        picker.nameFieldStringValue = (film ? "小橘讲解" : name)+"."+ext
         picker.allowedContentTypes = [type]
         picker.allowsOtherFileTypes = false
         picker.isExtensionHidden = false
@@ -262,7 +268,7 @@ final class StudioExport {
             do {
                 if begin {
                     if narrated && self.narration == nil { reply(false,nil);return }
-                    self.movie = try StudioMovie(url:url,seconds:seconds,narration:self.narration)
+                    self.movie = try StudioMovie(url:url,seconds:seconds,narration:self.narration,film:film)
                     reply(true,nil)
                     return
                 }

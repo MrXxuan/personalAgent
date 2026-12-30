@@ -107,6 +107,8 @@ func (d *desktop) control(w http.ResponseWriter, r *http.Request) {
 		jsonReply(w, map[string]any{"address": d.address, "platform": runtime.GOOS, "apps": windowsApps(), "codex": cliPath() != "", "model": currentModel(), "watchConfigured": watchConfigured()})
 	case "/control/video":
 		writeCloudVideo(w, r)
+	case "/control/article":
+		writeArticle(w, r)
 	case "/control/analysis":
 		writeAnalysis(w, r)
 	case "/control/watch/status", "/control/watch/on", "/control/watch/off", "/control/watch/check":

@@ -64,7 +64,7 @@ async function verifyRecording(context,file){
 // Synthetic documents stay in memory. No real paper, account or model is used.
 function mockFilm(){
  const article={
-  Category:'自然',Title:'河岸浅滩的潮汐变化',URL:'https://example.org/article',
+  Category:'自然',Title:'河岸浅滩的潮汐变化',URL:'https://arxiv.org/abs/2001.00001',
   Source:'测试文献库',Tags:[],Date:Date.now(),
   Summary:'本文记录河岸浅滩不同时间的水位变化。观测员每天沿着相同的河段行走，对比水面与标尺的相对位置，并记录当天的天气。该记录只描述当地的季节变化。'
  };
@@ -93,6 +93,38 @@ async function verifyFilm(page,film,shot){
  await source.waitFor({state:'attached'});
  assert.ok((await source.inputValue()).includes(article.Summary),'selected paper was not imported');
  assert.equal(calls.length,0);
+ await el('#filmExpand').click();
+ await page.waitForFunction(()=>document.querySelector('#filmText')?.value.startsWith('正文样本'));
+ assert.ok(await el('#filmExpand').isHidden());
+ await el('#filmFile').setInputFiles({name:'long.md',mimeType:'text/markdown',buffer:Buffer.from('开头条件。'+'静态描述。'.repeat(5800)+'尾部局限。')});
+ await page.waitForFunction(()=>document.querySelector('#filmText')?.value.endsWith('尾部局限。'));
+ const excerpt=await source.inputValue();
+ assert.ok(excerpt.startsWith('开头条件。')&&excerpt.length<=12000&&excerpt.includes('[…]'));
+ const long=Array.from({length:58},(_,j)=>'第'+(j+1)+'组观测：在河岸测量每个标记处的水深，使用同一方法取样，数据由独立人员整理并在图中逐项比较。').join('')+'结果表明，水位的差距逐步缩小。局限在于本次观测只覆盖雨季。';
+ await source.fill(long);
+ await el('#filmExtract').click();
+ const nAuto=await scripts.count();
+ assert.ok(nAuto>5&&nAuto<=60,'durations should grow with material');
+ assert.ok(Number(await el('#filmTimeline').getAttribute('max'))>120,'long document still limited to two minutes');
+ assert.ok((await scripts.allTextContents()).some(l=>l.includes('只覆盖雨季')),'lost late limitations');
+ await el('[data-depth=brief]').click();
+ const brief=await scripts.count();assert.ok(brief<nAuto);
+ await el('[data-depth=deep]').click();
+ const deep=await scripts.count();assert.ok(deep>nAuto);
+ await el('#filmTimeline').focus();await page.keyboard.press('End');
+ assert.equal(await el('#skPause').textContent(),'重播');
+ await el('[data-insert="0"]').click();
+ assert.equal(await scripts.count(),deep+1);
+ await el('[data-remove="1"]').click();
+ assert.equal(await scripts.count(),deep);
+ await el('[data-depth=auto]').click();
+ assert.equal(await scripts.count(),deep,'depth change silently discarded edits');
+ await el('#filmGenerate').click();
+ await el('[data-depth=brief]').click();
+ assert.ok(await el('#filmConfirm').isHidden(),'changing depth did not invalidate consent');
+ await el('[data-depth=auto]').click();
+ assert.equal(calls.length,0);
+ console.log('PASS adaptive scenes, brief / auto / deep:',brief,nAuto,deep);
  await el('[data-sk=game]').click();
  await el('[data-sk=film]').click();
  await el('#filmFile').setInputFiles({name:'first.txt',mimeType:'text/plain',buffer:Buffer.from('这是一次临时导入。下一次会换成其他材料。')});
@@ -122,6 +154,8 @@ async function verifyFilm(page,film,shot){
  assert.equal(await scripts.count(),scenes.length);
  assert.equal(calls.length,1,'expected exactly one confirmed film request');
  const data=JSON.parse(calls[0].context);
+ assert.equal(data.depth,'auto');
+ assert.ok(data.suggestedScenes[0]>0&&data.suggestedScenes[0]<nAuto);
  assert.equal(data.sources.length,1);
  assert.equal(data.sources[0].text,text);
  assert.ok(!calls[0].context.includes('生态记录.md')&&!calls[0].context.includes(article.Summary),'model request included filename or unrelated material');
@@ -291,6 +325,10 @@ async function exercise(context,url){
      (req.postData()||'').includes(film.marker)&&(!film.consent||u.pathname!=='/control/analysis')){
    errors.push('document outside confirmed model request');
    return route.abort();
+  }
+  if(u.pathname==='/control/article'){
+   assert.equal(u.search,'?id=2001.00001');
+   return route.fulfill({json:{text:'正文样本。先观察同一条河的不同位置。实验中测量水位。结果显示水位发生变化。局限是没有完整的全年资料。',sections:3,truncated:true}})
   }
   if(u.pathname==='/control/video')return video.serve(route);
   if(u.pathname==='/board/papers')return route.fulfill({json:{AsOf:Date.now(),Items:[film.article]}});

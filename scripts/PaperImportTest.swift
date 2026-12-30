@@ -77,6 +77,8 @@ enum PaperImportTest {
         let full = try PaperImport.read(txt)
         precondition(!full.truncated && full.text == exact)
         try Data((exact + "更多").utf8).write(to: txt)
+        let extended = try PaperImport.read(txt,maxScalars:120_000)
+        precondition(!extended.truncated && extended.text.hasSuffix("更多"))
         let clipped = try PaperImport.read(txt)
         precondition(clipped.truncated && clipped.text == exact)
         let prefix = String(exact.dropLast())

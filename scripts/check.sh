@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 source scripts/env.sh
 mkdir -p .work
 for src in web/*.js scripts/*.cjs; do node --check "$src"; done
+node scripts/test-film-plan.cjs
 go vet ./...
 go test -count=1 ./...
 if [[ "$(uname)" == Darwin ]]; then

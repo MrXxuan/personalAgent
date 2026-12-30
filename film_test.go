@@ -24,6 +24,10 @@ func TestFilmMaterialLimits(t *testing.T) {
 		want        bool
 	}{
 		{"single", makeInput("一段文字"), true},
+		{"adaptive", `{"depth":"auto","suggestedScenes":[22],"sources":[{"text":"内容"}]}`, true},
+		{"bad mode", `{"depth":"write code","sources":[{"text":"内容"}]}`, false},
+		{"missing item", `{"suggestedScenes":[3],"sources":[{"text":"a"},{"text":"b"}]}`, false},
+		{"too many scenes", `{"suggestedScenes":[46,22],"sources":[{"text":"a"},{"text":"b"}]}`, false},
 		{"compilation", makeInput(full, full, full), true},
 		{"oversize", makeInput(full, full, full+"点"), false},
 		{"empty", makeInput(), false},
