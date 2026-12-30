@@ -1,0 +1,921 @@
+{
+ "AsOf": 1798530410828,
+ "Note": "热门番剧、国创取哔哩哔哩三日榜前 15 名，播放量为累计值。新番取 Bangumi 已开播的中文名 TV 和网络动画，按首播日排序，人数为站内在看标记。",
+ "Items": [
+  {
+   "ID": "bili-ss33415",
+   "Title": "名侦探柯南（中配）",
+   "URL": "https://www.bilibili.com/bangumi/play/ss33415",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "更新至第1285话 · 站内评分 8.8分 · 追番 302.3 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/38e2a273f528fd01c34f1fc4df0f69c64487efad.png",
+   "Metric": "累计播放 22.62 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "更新中"
+   ],
+   "Rank": 1,
+   "Score": 2261788571
+  },
+  {
+   "ID": "bili-ss380825",
+   "Title": "常见副作用",
+   "URL": "https://www.bilibili.com/bangumi/play/ss380825",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全10话 · 站内评分 9.6分 · 追番 3.2 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/93bcff51db9bb8ea68bdb66a6c6a55396901a547.png",
+   "Metric": "累计播放 138.7 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 2,
+   "Score": 1387445
+  },
+  {
+   "ID": "bili-ss6262",
+   "Title": "蜡笔小新 第二季（中文）",
+   "URL": "https://www.bilibili.com/bangumi/play/ss6262",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全873话 · 站内评分 9.8分 · 追番 129.5 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/6d8bd12e0e1ab2d4d5e8567bdba18240e75d7a1b.jpg",
+   "Metric": "累计播放 11.82 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 3,
+   "Score": 1182036757
+  },
+  {
+   "ID": "bili-ss38157",
+   "Title": "银魂",
+   "URL": "https://www.bilibili.com/bangumi/play/ss38157",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全200话 · 站内评分 9.9分 · 追番 520.8 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/087b862b772ee4e644478a36c757a26db476193d.png",
+   "Metric": "累计播放 8.42 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 4,
+   "Score": 841589470
+  },
+  {
+   "ID": "bili-ss113506",
+   "Title": "致不灭的你 第三季",
+   "URL": "https://www.bilibili.com/bangumi/play/ss113506",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "更新至第8话 · 站内评分 8.7分 · 追番 517.1 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/a8d01e12f973bf6470491e2939d116878211837d.png",
+   "Metric": "累计播放 1109.9 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "更新中"
+   ],
+   "Rank": 5,
+   "Score": 11099258
+  },
+  {
+   "ID": "bili-ss34430",
+   "Title": "咒术回战",
+   "URL": "https://www.bilibili.com/bangumi/play/ss34430",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全24话 · 站内评分 9.7分 · 追番 1355.2 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/91e9534cc55aa1a6dc959e7d6d33bde970208232.png",
+   "Metric": "累计播放 10.31 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 6,
+   "Score": 1031115425
+  },
+  {
+   "ID": "bili-ss241806",
+   "Title": "神奇数字马戏团 中文配音",
+   "URL": "https://www.bilibili.com/bangumi/play/ss241806",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全9话 · 站内评分 9.7分 · 追番 30.1 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/02b276cba94619481b5664965b5492ad8d52479c.png",
+   "Metric": "累计播放 1.11 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 7,
+   "Score": 111286400
+  },
+  {
+   "ID": "bili-ss396309",
+   "Title": "小马宝莉友谊魔法特别篇",
+   "URL": "https://www.bilibili.com/bangumi/play/ss396309",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全2话 · 站内评分 9.9分 · 追番 193.6 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/002478da44f432edea535bfd4dff137cf743f3e5.png",
+   "Metric": "累计播放 10.4 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 8,
+   "Score": 104231
+  },
+  {
+   "ID": "bili-ss1376",
+   "Title": "家庭教师HITMAN REBORN!",
+   "URL": "https://www.bilibili.com/bangumi/play/ss1376",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全203话 · 站内评分 9.9分 · 追番 265.7 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/e46cc26d95a6b09541a8bda484f041eebb474c1a.png",
+   "Metric": "累计播放 3.26 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 9,
+   "Score": 326045344
+  },
+  {
+   "ID": "bili-ss6422",
+   "Title": "黑色四叶草",
+   "URL": "https://www.bilibili.com/bangumi/play/ss6422",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全171话 · 站内评分 9.5分 · 追番 364.8 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/aecbaaf4e3e36a2796684c2eff8ceb9b0f247c6d.jpg",
+   "Metric": "累计播放 5.17 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 10,
+   "Score": 517099501
+  },
+  {
+   "ID": "bili-ss5398",
+   "Title": "JOJO的奇妙冒险 不灭钻石",
+   "URL": "https://www.bilibili.com/bangumi/play/ss5398",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全39话 · 站内评分 9.8分 · 追番 406.1 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/6a04c87e990ab74cd8d555ef45a863de0993b161.png",
+   "Metric": "累计播放 4.65 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 11,
+   "Score": 464957288
+  },
+  {
+   "ID": "bili-ss28324",
+   "Title": "犬夜叉",
+   "URL": "https://www.bilibili.com/bangumi/play/ss28324",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全167话 · 站内评分 9.8分 · 追番 354.8 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/e8e9f6c4d896789e3a3a667436c33503add2fbee.png",
+   "Metric": "累计播放 5.80 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 12,
+   "Score": 580449824
+  },
+  {
+   "ID": "bili-ss1635",
+   "Title": "EVA 新世纪福音战士",
+   "URL": "https://www.bilibili.com/bangumi/play/ss1635",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全26话 · 站内评分 9.7分 · 追番 503.9 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/03cd3e02df47b9200cf566c1d4048baf26f504c8.jpg",
+   "Metric": "累计播放 3.02 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 13,
+   "Score": 301510837
+  },
+  {
+   "ID": "bili-ss3756",
+   "Title": "百变小樱",
+   "URL": "https://www.bilibili.com/bangumi/play/ss3756",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全70话 · 站内评分 9.8分 · 追番 331.5 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/6fda8e95e61db0157008fc293360117d904239e4.jpg",
+   "Metric": "累计播放 2.76 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 14,
+   "Score": 276265368
+  },
+  {
+   "ID": "bili-ss46089",
+   "Title": "葬送的芙莉莲",
+   "URL": "https://www.bilibili.com/bangumi/play/ss46089",
+   "Source": "哔哩哔哩",
+   "Category": "热门番剧",
+   "Summary": "全28话 · 站内评分 9.9分 · 追番 564.6 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/f3ebb500b701a387f5abde67516c5c96bbd2faff.png",
+   "Metric": "累计播放 4.49 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 15,
+   "Score": 448691211
+  },
+  {
+   "ID": "bgm-389053",
+   "Title": "我叫白小飞·黑小飞觉醒",
+   "URL": "https://bgm.tv/subject/389053",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 28 日开播 · 国产 / 漫画改 / WEB",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/65/9c/389053_Kc3Ox.jpg",
+   "Metric": "在看 4",
+   "City": "",
+   "Stage": "",
+   "Date": 1798387200000,
+   "Tags": [
+    "国产",
+    "漫画改",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 4
+  },
+  {
+   "ID": "bgm-739162",
+   "Title": "九尾狐传：缘分的开始",
+   "URL": "https://bgm.tv/subject/739162",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 28 日开播 · 恋爱 / 奇幻 / WEB · 구미호뎐: 연의 시작",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/b8/15/739162_DdQW2.jpg",
+   "Metric": "在看 0",
+   "City": "",
+   "Stage": "",
+   "Date": 1798387200000,
+   "Tags": [
+    "恋爱",
+    "奇幻",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 0
+  },
+  {
+   "ID": "bgm-718694",
+   "Title": "魂环",
+   "URL": "https://bgm.tv/subject/718694",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 27 日开播 · 漫画改 / 科幻 / 悬疑 / 日本 / TV · スピリットサークル",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/a6/a8/718694_o0TAd.jpg",
+   "Metric": "在看 2053",
+   "City": "",
+   "Stage": "",
+   "Date": 1798300800000,
+   "Tags": [
+    "漫画改",
+    "科幻",
+    "悬疑",
+    "日本",
+    "TV"
+   ],
+   "Rank": 0,
+   "Score": 2053
+  },
+  {
+   "ID": "bgm-491571",
+   "Title": "万相之王",
+   "URL": "https://bgm.tv/subject/491571",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 27 日开播 · 战斗 / 国产 / 小说改 / 3D / WEB",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/57/96/491571_PADZ6.jpg",
+   "Metric": "在看 18",
+   "City": "",
+   "Stage": "",
+   "Date": 1798300800000,
+   "Tags": [
+    "战斗",
+    "国产",
+    "小说改",
+    "3D",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 18
+  },
+  {
+   "ID": "bgm-726875",
+   "Title": "大主宰 年番3",
+   "URL": "https://bgm.tv/subject/726875",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 25 日开播 · 玄幻 / 国产 / 战斗 / 小说改 / WEB",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/84/a8/726875_2eoOe.jpg",
+   "Metric": "在看 20",
+   "City": "",
+   "Stage": "",
+   "Date": 1798128000000,
+   "Tags": [
+    "玄幻",
+    "国产",
+    "战斗",
+    "小说改",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 20
+  },
+  {
+   "ID": "bgm-673860",
+   "Title": "凹凸世界·新生 重负赛场篇",
+   "URL": "https://bgm.tv/subject/673860",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 25 日开播 · 国产 / 战斗 / 3D / WEB · 凹凸世界·新生 第二篇章 重负赛场",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/21/77/673860_mxr9j.jpg",
+   "Metric": "在看 13",
+   "City": "",
+   "Stage": "",
+   "Date": 1798128000000,
+   "Tags": [
+    "国产",
+    "战斗",
+    "3D",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 13
+  },
+  {
+   "ID": "bgm-625235",
+   "Title": "赵琳的探险日记3",
+   "URL": "https://bgm.tv/subject/625235",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 25 日开播 · 国产 / 原创 / TV · 赵琳的探险日记Ⅲ",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/e8/ef/625235_M99RT.jpg",
+   "Metric": "在看 0",
+   "City": "",
+   "Stage": "",
+   "Date": 1798128000000,
+   "Tags": [
+    "国产",
+    "原创",
+    "TV"
+   ],
+   "Rank": 0,
+   "Score": 0
+  },
+  {
+   "ID": "bgm-562144",
+   "Title": "三体短篇集：平行之境",
+   "URL": "https://bgm.tv/subject/562144",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 23 日开播 · 科幻 / 国产 / 小说改 / 3D / WEB",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/0e/a1/562144_c2537.jpg",
+   "Metric": "在看 59",
+   "City": "",
+   "Stage": "",
+   "Date": 1797955200000,
+   "Tags": [
+    "科幻",
+    "国产",
+    "小说改",
+    "3D",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 59
+  },
+  {
+   "ID": "bgm-524988",
+   "Title": "迪士尼 扭曲仙境 EPISODE of SAVANACLAW",
+   "URL": "https://bgm.tv/subject/524988",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 23 日开播 · 游戏改 / 奇幻 / WEB · ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/e5/ba/524988_9g34i.jpg",
+   "Metric": "在看 20",
+   "City": "",
+   "Stage": "",
+   "Date": 1797955200000,
+   "Tags": [
+    "游戏改",
+    "奇幻",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 20
+  },
+  {
+   "ID": "bgm-663442",
+   "Title": "雷·古恩：黑暗星城",
+   "URL": "https://bgm.tv/subject/663442",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 18 日开播 · 科幻 / 原创 / 恋爱 / 喜剧 / WEB · Ray Gunn",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/b9/5c/663442_irPdf.jpg",
+   "Metric": "在看 3",
+   "City": "",
+   "Stage": "",
+   "Date": 1797523200000,
+   "Tags": [
+    "科幻",
+    "原创",
+    "恋爱",
+    "喜剧",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 3
+  },
+  {
+   "ID": "bgm-740578",
+   "Title": "阿斯塔特2",
+   "URL": "https://bgm.tv/subject/740578",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 18 日开播 · WEB · Astartes II",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/8f/6e/740578_3E3V5.jpg",
+   "Metric": "在看 2",
+   "City": "",
+   "Stage": "",
+   "Date": 1797523200000,
+   "Tags": [
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 2
+  },
+  {
+   "ID": "bgm-312309",
+   "Title": "雪中悍刀行",
+   "URL": "https://bgm.tv/subject/312309",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 17 日开播 · 国产 / 武侠 / 战斗 / 小说改 / WEB",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/7c/dd/312309_mhS51.jpg",
+   "Metric": "在看 82",
+   "City": "",
+   "Stage": "",
+   "Date": 1797436800000,
+   "Tags": [
+    "国产",
+    "武侠",
+    "战斗",
+    "小说改",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 82
+  },
+  {
+   "ID": "bgm-461585",
+   "Title": "第一序列 第二季",
+   "URL": "https://bgm.tv/subject/461585",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 17 日开播 · 国产 / 奇幻 / 科幻 / 3D / WEB · 第一序列2",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/a5/4a/461585_C8yxC.jpg",
+   "Metric": "在看 50",
+   "City": "",
+   "Stage": "",
+   "Date": 1797436800000,
+   "Tags": [
+    "国产",
+    "奇幻",
+    "科幻",
+    "3D",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 50
+  },
+  {
+   "ID": "bgm-723817",
+   "Title": "泰迪熊",
+   "URL": "https://bgm.tv/subject/723817",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 17 日开播 · 日常 / 原创 / 喜剧 / WEB · ted: the animated series",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/00/3a/739033_rnZrk.jpg",
+   "Metric": "在看 2",
+   "City": "",
+   "Stage": "",
+   "Date": 1797436800000,
+   "Tags": [
+    "日常",
+    "原创",
+    "喜剧",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 2
+  },
+  {
+   "ID": "bgm-516076",
+   "Title": "镇魂街 王国纷争篇",
+   "URL": "https://bgm.tv/subject/516076",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 11 日开播 · 国产 / 漫画改 / 战斗 / 热血 / WEB · 镇魂街 第五季",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/15/95/516076_X181q.jpg",
+   "Metric": "在看 118",
+   "City": "",
+   "Stage": "",
+   "Date": 1796918400000,
+   "Tags": [
+    "国产",
+    "漫画改",
+    "战斗",
+    "热血",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 118
+  },
+  {
+   "ID": "bgm-736613",
+   "Title": "数字马戏团：杂耍番外",
+   "URL": "https://bgm.tv/subject/736613",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 11 日开播 · 原创 / 奇幻 / WEB · Digital Circus: SIDESHOW",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/1a/a4/736613_K030C.jpg",
+   "Metric": "在看 12",
+   "City": "",
+   "Stage": "",
+   "Date": 1796918400000,
+   "Tags": [
+    "原创",
+    "奇幻",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 12
+  },
+  {
+   "ID": "bgm-738753",
+   "Title": "药屋少女的呢喃 虚假的王妃与最后的舞台",
+   "URL": "https://bgm.tv/subject/738753",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 11 日开播 · 小说改 / 日本 / 轻小说改 / 恋爱 / TV · 薬屋のひとりごと 偽りの妃と最後の舞台",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/92/1b/738753_TGm9M.jpg",
+   "Metric": "在看 3",
+   "City": "",
+   "Stage": "",
+   "Date": 1796918400000,
+   "Tags": [
+    "小说改",
+    "日本",
+    "轻小说改",
+    "恋爱",
+    "TV"
+   ],
+   "Rank": 0,
+   "Score": 3
+  },
+  {
+   "ID": "bgm-720724",
+   "Title": "加菲猫",
+   "URL": "https://bgm.tv/subject/720724",
+   "Source": "Bangumi",
+   "Category": "新番",
+   "Summary": "12 月 11 日开播 · 喜剧 / WEB · Garfield",
+   "Image": "https://lain.bgm.tv/r/400/pic/cover/l/f3/3a/720724_Zn932.jpg",
+   "Metric": "在看 2",
+   "City": "",
+   "Stage": "",
+   "Date": 1796918400000,
+   "Tags": [
+    "喜剧",
+    "WEB"
+   ],
+   "Rank": 0,
+   "Score": 2
+  },
+  {
+   "ID": "bili-ss46585",
+   "Title": "灵笼 第二季",
+   "URL": "https://www.bilibili.com/bangumi/play/ss46585",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全12话 · 站内评分 9.8分 · 追番 1092.8 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/08bf0c1e24e454de51b58d1e26c0a9aecbe9b0c1.png",
+   "Metric": "累计播放 4.11 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 1,
+   "Score": 410607888
+  },
+  {
+   "ID": "bili-ss28747",
+   "Title": "凡人修仙传",
+   "URL": "https://www.bilibili.com/bangumi/play/ss28747",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "更新至第206话 · 站内评分 9.7分 · 追番 1827.7 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/37158f7e4287df58e7315fb6583e77f1baa51d81.jpg",
+   "Metric": "累计播放 78.80 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "更新中"
+   ],
+   "Rank": 2,
+   "Score": 7879768332
+  },
+  {
+   "ID": "bili-ss45969",
+   "Title": "牧神记",
+   "URL": "https://www.bilibili.com/bangumi/play/ss45969",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "更新至第115话 · 站内评分 9.6分 · 追番 741.4 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/f3e713da9178842f5d8d0187f8415864c4294d5a.jpg",
+   "Metric": "累计播放 23.55 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "更新中"
+   ],
+   "Rank": 3,
+   "Score": 2355035408
+  },
+  {
+   "ID": "bili-ss1733",
+   "Title": "罗小黑战记",
+   "URL": "https://www.bilibili.com/bangumi/play/ss1733",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "站内评分 9.9分 · 追番 925.7 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/865bb2f354bf64cbd711190104c7557483e2fe11.png",
+   "Metric": "累计播放 11.15 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [],
+   "Rank": 4,
+   "Score": 1114643671
+  },
+  {
+   "ID": "bili-ss43554",
+   "Title": "凸变英雄X",
+   "URL": "https://www.bilibili.com/bangumi/play/ss43554",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全24话 · 站内评分 9.5分 · 追番 392.0 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/82568ec2918b7e266ec82ce485ea14018a2d4e71.png",
+   "Metric": "累计播放 3.35 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 5,
+   "Score": 334652755
+  },
+  {
+   "ID": "bili-ss48518",
+   "Title": "宗门里除了我都是卧底",
+   "URL": "https://www.bilibili.com/bangumi/play/ss48518",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全152话 · 追番 127.6 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/bd811e5ecbd18301a47925016d1a9a08f8be3f8c.png",
+   "Metric": "累计播放 4.77 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 6,
+   "Score": 476694433
+  },
+  {
+   "ID": "bili-ss45974",
+   "Title": "通灵妃 第二季",
+   "URL": "https://www.bilibili.com/bangumi/play/ss45974",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全24话 · 站内评分 7.9分 · 追番 197.6 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/351313049a59437eb081b31585ba02bcb8f20ab4.png",
+   "Metric": "累计播放 2660.5 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 7,
+   "Score": 26604977
+  },
+  {
+   "ID": "bili-ss22088",
+   "Title": "灵笼 第一季",
+   "URL": "https://www.bilibili.com/bangumi/play/ss22088",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全16话 · 站内评分 9.6分 · 追番 1001.0 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/cfab7e0fbdb4786ff4e885d050b7cf37f8829486.png",
+   "Metric": "累计播放 7.95 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 8,
+   "Score": 794859452
+  },
+  {
+   "ID": "bili-ss102042",
+   "Title": "明日方舟：焰烬曙明",
+   "URL": "https://www.bilibili.com/bangumi/play/ss102042",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全10话 · 站内评分 9.7分 · 追番 213.9 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/88609970c53ca8a861d57f949b6897bfa27d657e.png",
+   "Metric": "累计播放 1646.2 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 9,
+   "Score": 16461999
+  },
+  {
+   "ID": "bili-ss102041",
+   "Title": "明日方舟：焰烬曙明 中配版",
+   "URL": "https://www.bilibili.com/bangumi/play/ss102041",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全10话 · 站内评分 9.6分 · 追番 208.2 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/88609970c53ca8a861d57f949b6897bfa27d657e.png",
+   "Metric": "累计播放 1265.1 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 10,
+   "Score": 12651156
+  },
+  {
+   "ID": "bili-ss100292",
+   "Title": "如果历史是一群喵 元末明初篇",
+   "URL": "https://www.bilibili.com/bangumi/play/ss100292",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全12话 · 站内评分 9.8分 · 追番 353.6 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/1d36a16910d9457ff8ac27587ea70fbbe66f2294.png",
+   "Metric": "累计播放 1612.0 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 11,
+   "Score": 16119580
+  },
+  {
+   "ID": "bili-ss103580",
+   "Title": "苍兰诀 第一季",
+   "URL": "https://www.bilibili.com/bangumi/play/ss103580",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全24话 · 站内评分 8.7分 · 追番 22.1 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/f368035c6157cdceaeca329371101989a382a683.png",
+   "Metric": "累计播放 1842.5 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 12,
+   "Score": 18424927
+  },
+  {
+   "ID": "bili-ss90883",
+   "Title": "我的师兄太强了",
+   "URL": "https://www.bilibili.com/bangumi/play/ss90883",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全48话 · 追番 45.9 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/13713d7120e60cc5dedbef6118057357e9a9c6e5.png",
+   "Metric": "累计播放 8644.5 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 13,
+   "Score": 86445005
+  },
+  {
+   "ID": "bili-ss102134",
+   "Title": "缔灵爱之默水玲珑",
+   "URL": "https://www.bilibili.com/bangumi/play/ss102134",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全20话 · 站内评分 7.0分 · 追番 13.4 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/c8cdcf3a0496d8e15f1542148f9dcce252af7c58.jpg",
+   "Metric": "累计播放 2118.3 万",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 14,
+   "Score": 21183237
+  },
+  {
+   "ID": "bili-ss24298",
+   "Title": "非人哉",
+   "URL": "https://www.bilibili.com/bangumi/play/ss24298",
+   "Source": "哔哩哔哩",
+   "Category": "国创",
+   "Summary": "全96话 · 站内评分 9.8分 · 追番 573.9 万",
+   "Image": "https://i0.hdslb.com/bfs/bangumi/image/8f96b3cb7a5018f7fb077549248568e2fcac3b2a.jpg",
+   "Metric": "累计播放 11.41 亿",
+   "City": "",
+   "Stage": "",
+   "Date": 0,
+   "Tags": [
+    "已完结"
+   ],
+   "Rank": 15,
+   "Score": 1140727243
+  }
+ ]
+}

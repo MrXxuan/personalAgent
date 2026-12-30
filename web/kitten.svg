@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="520" height="520" fill="none">
+  <title>戴着蓝领巾的小橘</title>
+  <defs>
+    <linearGradient id="ginger" x2="0" y2="1"><stop stop-color="#ffd884"/><stop offset=".56" stop-color="#ffb556"/><stop offset="1" stop-color="#ff9547"/></linearGradient>
+    <linearGradient id="milk" x2=".1" y2="1"><stop stop-color="#fffef8"/><stop offset=".76" stop-color="#fff9ec"/><stop offset="1" stop-color="#ffe2bf"/></linearGradient>
+    <linearGradient id="sea" x2=".1" y2="1"><stop stop-color="#85dbff"/><stop offset=".55" stop-color="#48adff"/><stop offset="1" stop-color="#417cec"/></linearGradient>
+    <linearGradient id="eye" x2="0" y2="1"><stop stop-color="#453344"/><stop offset=".66" stop-color="#462e34"/><stop offset="1" stop-color="#93553b"/></linearGradient>
+    <radialGradient id="peach"><stop stop-color="#ff9e91"/><stop offset="1" stop-color="#ffb196" stop-opacity="0"/></radialGradient>
+    <g id="pupil">
+      <ellipse rx="12.4" ry="15" fill="url(#eye)"/>
+      <ellipse cx="-4" cy="-6.4" rx="4.4" ry="4.6" fill="#fff"/>
+      <circle cx="5" cy="5" r="2.5" fill="#fff1c9"/>
+      <path d="M-7 9Q-3 13 1 11" stroke="#e39963" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path id="pawShape" d="M74 191C69 172 72 152 54 145C52 136 41 132 35 139C26 133 14 140 15 150C5 152 5 168 13 172C10 190 38 209 54 211Q70 211 74 191Z"/>
+  </defs>
+  <style>
+    .tail{transform-origin:169px 211px;animation:sway 4.8s ease-in-out infinite}
+    .wave{transform-origin:66px 201px;animation:hello 8s ease-in-out infinite}
+    .face{transform-origin:127px 155px;animation:tilt 7.2s ease-in-out infinite}
+    .eyes{transform-origin:124px 101px;animation:blink 5.2s ease-in-out infinite}
+    .grin,.star2,.star1{opacity:0}
+    #joy:target~.cat .wave,.cat.joy .wave{animation:salute .45s ease-in-out infinite alternate}
+    #joy:target~.cat .eyes,.cat.joy .eyes{opacity:0}
+    #joy:target~.cat .grin,.cat.joy .grin{opacity:1}
+    .cat.joy .star2,.cat.joy .star1,.cat.talk .star1,#joy:target~.cat .star1,#joy:target~.cat .star2{animation:glow 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .cat.joy .star2{animation-delay:.25s}
+    .cat.talk .mouth,#talk:target~.cat .mouth{transform-origin:124px 115px;animation:mew .32s ease-in-out infinite alternate}
+    .cat.listen .face,#listen:target~.cat .face{transform:rotate(-9deg);animation:none}
+    @keyframes glow{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:1;transform:scale(1.05)}}
+    @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+    @keyframes tilt{0%,36%,80%,100%{transform:rotate(0)}50%,60%{transform:rotate(3deg)}}
+    @keyframes blink{0%,40%,44%,95%,99%,100%{transform:scaleY(1)}42%,97%{transform:scaleY(.05)}}
+    @keyframes salute{from{transform:rotate(-5deg)}to{transform:rotate(13deg)}}
+    @keyframes hello{0%,5%,17%,100%{transform:rotate(0)}8%,14%{transform:rotate(12deg)}11%{transform:rotate(-3deg)}}
+    @keyframes mew{from{transform:scaleY(.32)}to{transform:scaleY(1.15)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <g id="joy"/><g id="talk"/><g id="listen"/>
+  <g class="cat" stroke="#60392e" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="133" cy="239" rx="91" ry="10" fill="#384875" opacity=".16" stroke="none"/>
+    <g class="tail">
+      <path d="M162 198C185 212 212 210 214 184C214 162 247 158 249 186C252 237 200 248 162 229Z" fill="url(#ginger)"/>
+      <path d="M217 189Q230 185 246 193Q249 172 231 170Q216 170 217 189" fill="#fff4d8" stroke="none"/>
+      <path d="M211 206Q228 203 235 216M200 211Q210 221 205 233" stroke-width="8" stroke="#ea8039"/>
+    </g>
+    <path d="M82 137C61 154 52 192 61 217C70 242 101 236 128 237C166 237 200 236 197 202C197 174 180 150 165 138Z" fill="url(#ginger)"/>
+    <path d="M84 221Q84 179 117 172Q157 167 169 218Q147 244 84 221" stroke="none" fill="url(#milk)"/>
+    <path d="M60 194Q68 194 74 199M60 205L72 210" stroke="#de7039" stroke-width="5"/>
+    <path d="M105 239L70 239C54 238 51 218 65 212C82 203 107 212 107 231Q107 237 105 239Z" fill="url(#milk)"/>
+    <path d="M140 239L183 239C199 239 198 221 184 214C167 206 145 210 139 228Q136 236 140 239Z" fill="url(#milk)"/>
+    <path d="M68 237L68 231M79 237L79 231M175 237L175 231M185 236L185 231" stroke="#c1886d" stroke-width="3.6"/>
+    <path d="M164 151Q197 146 210 163L196 169L201 184Q180 181 163 161Z" fill="url(#sea)"/>
+    <path d="M71 147C87 134 154 140 177 148Q190 156 174 166C152 178 116 193 109 190Q84 181 69 165Q60 155 71 147Z" fill="url(#sea)"/>
+    <path d="M73 158Q108 185 114 181L173 159" stroke="#ecfbff" stroke-width="3"/>
+    <path d="M179 175Q173 175 159 182C149 188 151 206 164 211C180 217 192 207 192 193" fill="url(#milk)" stroke-width="4.7"/>
+    <path d="M164 190L158 190M165 199L157 201" stroke-width="3.4" stroke="#c29276"/>
+    <path d="M113 174L119 183L129 184Q133 185 130 189L123 196L124 205Q124 209 120 207L111 202L102 207Q98 209 98 205L100 195L93 188Q90 184 94 183L104 182L109 174Q111 170 113 174Z" stroke-width="4" fill="#ffce42"/>
+    <path d="M112 179L108 187L101 188" stroke="#fff3a9" stroke-width="3.5"/>
+    <g class="face">
+      <path d="M49 64C44 42 48 14 57 12C67 10 87 25 97 34Q108 32 117 31L114 22Q118 17 132 29L138 24Q143 22 148 34L160 37C172 27 194 15 201 21C209 26 209 53 202 72C213 85 221 108 213 128C203 157 160 166 119 164C77 164 38 154 32 126C27 104 33 82 49 64Z" fill="url(#ginger)"/>
+      <path d="M60 61C56 48 55 31 61 27Q68 25 84 44Q72 48 60 61M174 49Q191 33 196 36Q200 44 194 63Q184 54 174 49" fill="#ff9386" stroke="#ce7040" stroke-width="3.7"/>
+      <path d="M96 38Q92 52 102 58Q108 60 110 36M120 34Q116 58 125 63Q133 60 134 34M145 37Q142 55 148 57Q156 58 160 40" fill="#f28a3c" stroke="none"/>
+      <path d="M41 88L58 95M36 104L53 108M205 92L191 98M210 108L195 111" stroke="#ea7e39" stroke-width="7"/>
+      <path d="M35 113Q63 102 81 92Q102 81 111 72C121 61 132 66 141 77Q166 101 214 117C211 150 171 162 121 161C78 161 35 153 35 113Z" fill="url(#milk)" stroke="none"/>
+      <path d="M83 75Q88 71 93 73M156 75Q163 73 168 78" stroke-width="4" stroke="#964a2e"/>
+      <ellipse cx="68" cy="121" rx="23" ry="14" fill="url(#peach)" stroke="none"/>
+      <ellipse cx="179" cy="123" rx="23" ry="14" fill="url(#peach)" stroke="none"/>
+      <path d="M61 117L58 122M70 117L67 122M179 120L176 125M188 120L185 125" stroke="#ff8778" stroke-width="3"/>
+      <g class="eyes" stroke="none"><use href="#pupil" x="84" y="100"/><use href="#pupil" x="164" y="101"/></g>
+      <path class="grin" d="M72 105Q84 85 95 104M152 104Q165 86 176 106" stroke="#543139" stroke-width="7"/>
+      <g class="mouth">
+        <path d="M111 118Q122 115 136 118C135 143 113 143 111 118Z" fill="#a54746" stroke-width="4.7"/>
+        <path d="M116 129Q124 123 131 129Q124 140 116 129" fill="#ff9285" stroke="none"/>
+      </g>
+      <path d="M103 115Q112 126 124 113Q133 126 144 115" stroke-width="4.5" fill="#fff7e6"/>
+      <path d="M119 109Q124 106 129 109L124 114Z" fill="#a25147" stroke-width="3.7"/>
+      <path d="M44 120L23 118M51 130L33 135M203 123L224 122M199 134L218 141" stroke-width="4"/>
+      <path d="M67 63Q74 56 82 54M90 51L92 50" stroke="#fff0ae" stroke-width="5.8"/>
+    </g>
+    <g class="wave">
+      <use href="#pawShape" fill="url(#milk)" stroke-width="5.3"/>
+      <g stroke="none" fill="#ff9b8d">
+        <ellipse cx="24" cy="159" rx="5.4" ry="6.9" transform="rotate(-27 24 159)"/>
+        <ellipse cx="37" cy="152" rx="5.2" ry="6.5"/>
+        <ellipse cx="50" cy="153" rx="4.5" ry="5.8"/>
+        <path d="M33 175Q30 165 42 165Q57 162 58 177Q58 186 47 183Q34 191 33 175Z"/>
+      </g>
+    </g>
+    <g stroke-width="3.4" stroke="#eb942b" fill="#ffe569">
+      <path class="star1" d="M28 29L32 41L43 46L32 50L28 63L24 50L13 46L24 41Z"/>
+      <path class="star2" d="M233 67L237 79L246 83L237 87L233 99L229 87L219 83L229 79Z"/>
+    </g>
+  </g>
+</svg>

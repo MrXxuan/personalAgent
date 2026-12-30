@@ -1,0 +1,94 @@
+.hero{border-radius:24px;height:clamp(181px,15.4vw,235px);background-position:center 52%}
+.hero h1{max-width:43%;font-weight:700}
+.hero p{font-size:15px;margin:8px 0 19px}
+.heroBtns{display:flex;gap:11px;align-items:center}
+.heroBtns button{height:39px;border-radius:14px;font-weight:600;padding:0 18px}
+.listenToday{background:#ffffffde;border:1px solid white;box-shadow:0 3px 8px #3e6ea10a;color:#2863cb}
+.listenToday:hover{background:white;transform:translateY(-1px)}
+.heroPet{position:absolute;bottom:3%;left:43%;height:88%;aspect-ratio:1;isolation:isolate;display:block;transition:transform .25s}
+.heroPet img{width:100%;height:100%;filter:drop-shadow(0 3px 0 #fff9) drop-shadow(0 7px 10px #2870ab20);display:block}
+.heroPet:before,.heroPet:after{content:"";background:#ffcb4d;position:absolute;top:30%;left:-8%;width:13%;aspect-ratio:1;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);transform:rotate(-12deg)}
+.heroPet:after{top:14%;left:96%;width:10%;transform:rotate(12deg)}
+.heroPet span{position:absolute;top:0;left:85%;background:#fff;border-radius:18px 19px 19px 4px;box-shadow:0 3px 8px #16377b12;color:#345076;font-size:13px;padding:6px 12px;opacity:0;transform:translateY(5px);transition:all .2s}
+.heroPet:hover span,.heroPet:focus-visible span{opacity:1;transform:translateY(0)}
+.heroPet:hover{transform:translateY(-4px) rotate(-4deg)}
+.petLink{border:1px solid #ffe7c8;background:#fff7e8;border-radius:20px;color:#9a5121;font-weight:550;font-size:13px;height:36px;padding:0 14px}
+.petLink:hover{border-color:#ffb968;background:#fff0d4}
+.petLink svg{color:#eb8430;fill:#ffcf80}
+.tint,.modalContent .tint{background:none;width:46px;height:46px}
+.tint img{width:100%;height:100%;filter:drop-shadow(0 3px 1px #32457910);transition:transform .2s}
+.boardNav:hover img{transform:rotate(-9deg) scale(1.08)}
+.boardNav{border-radius:18px}
+.card{border-radius:21px}
+#playback{z-index:10;position:fixed;display:flex;gap:10px;align-items:center;bottom:28px;left:50%;transform:translateX(-50%);background:white;box-shadow:0 5px 35px #2f508d27;border-radius:20px;padding:9px 15px;border:1px solid #e4ebfb;width:min(356px,95vw)}
+#playback div{flex:1;min-width:0}
+#playback strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playback small{color:#54739d}
+#playback img{width:42px}
+#playback button{color:#306af4;background:#f2f7ff;border-radius:50%}
+#playback button:hover{background:#dceaff}
+#playback button:disabled{opacity:.4;cursor:default}
+#playback small{display:block;line-height:1.4;overflow-wrap:anywhere}
+dialog #playback{position:static;width:100%;transform:none;flex:none;box-shadow:none;border-radius:0;border:none;border-top:1px solid #e5edfa;padding:10px 23px;background:#f9fbff}
+.petIntro{display:flex;align-items:center;gap:14px;padding:11px 15px;margin-top:6px;background:#fff8ea;color:#82491d;border-radius:18px}
+.petIntro img{width:78px}
+.petIntro b{font-size:16px}
+.petIntro p{color:#875d3a;line-height:1.6;margin-top:3px;font-size:12px}
+#voiceError{color:#935020}
+.systemVoice select{max-width:100%}
+#qwenFields{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+#qwenFields .inline{margin:0 0 9px;gap:8px}
+#qwenFields select:focus-visible{outline:2px solid #84b1ff}
+.qwenRows{display:grid;gap:8px;margin:12px 0 8px}
+.qwenRows .hint{font-size:12px;margin:0}
+.voiceRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px}
+.voiceRow label{margin:0;font-size:13px}
+.voiceRow select{width:100%;padding:7px 9px;font-size:13px}
+.voiceRow button{height:34px;padding:0 10px;gap:4px;font-size:13px}
+.qwenRuntime{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f2f6fc;padding:10px 13px;border-radius:13px;color:#425e82}
+.qwenRuntime b{display:flex;align-items:center;gap:7px;font-size:13px}
+.qwenRuntime b:before{content:"";width:7px;height:7px;border-radius:50%;background:#92a3bd}
+.qwenRuntime.loaded b:before{background:#20ac85}
+.qwenRuntime small{display:block;color:#617691;margin-top:2px}
+.qwenRuntime button{min-height:32px}
+.qwenRuntime button:disabled{color:#7b8a9e;cursor:default}
+@media(max-width:420px){
+ .voiceRow{gap:5px}
+ .voiceRow button{font-size:12px;padding:0 7px}
+ .voiceRow select{padding-inline:4px}
+ #qwenFields .inline select{font-size:12px;padding-inline:5px}
+ .qwenRuntime{padding:8px;gap:4px}
+ .qwenRuntime small{font-size:11px}
+}
+@media(max-width:1120px){
+ .tools{gap:10px}.petLink span{display:none}.petLink{width:35px;padding:0}
+ .tint{width:39px;height:39px}.heroPet{height:80%;left:45%}
+ .hero p{font-size:14px}.heroBtns button{padding:0 14px}
+ .heroPet span{left:77%}
+}
+@media(max-width:900px){.date em{display:none}.heroPet{height:74%;left:47%}.hero h1{max-width:52%}}
+@media(max-width:760px){
+ .tools{gap:5px}.petLink{width:31px;height:31px}
+ .hero{height:163px;border-radius:20px;background-position:38% 50%}
+ .hero h1{max-width:62%}.hero p{margin:7px 0 15px;font-size:12px;max-width:64%}
+ .heroPet{height:auto;width:min(33%,136px);bottom:7%;left:auto;right:7%}
+ .heroPet span{display:none}.heroBtns{gap:7px}
+ .heroBtns button{height:33px;font-size:12px;border-radius:11px;padding:0 10px;gap:4px}
+ .heroBtns svg{width:15px}
+ .tint,.modalContent .tint{height:35px;width:35px}
+ #playback{bottom:calc(75px + env(safe-area-inset-bottom))}
+}
+@media(max-width:389px){
+ .heroPet{right:1%;bottom:12%;width:32%}.hero p{font-size:11px}
+ .heroBtns button{padding:0 8px}.tools{gap:2px}.hero h1{font-size:21px}
+ .tint,.modalContent .tint{width:31px;height:31px}
+}
+@media(prefers-reduced-motion:reduce){.heroPet,.tint img,.heroPet span{transition:none}}
+/* Keep the save control within reach on smaller Mac screens. */
+#voiceForm:has(#qwenFields:not([hidden])) .petIntro{padding:8px 13px}
+#voiceForm:has(#qwenFields:not([hidden])) .petIntro img{width:62px}
+#voiceForm>.toggle,#voiceForm>.inline{margin:9px 0}
+#voiceForm select{padding-block:7px}
+#voiceForm .hint{margin:6px 0}
+#voiceForm .actions{position:sticky;bottom:-1px;margin-top:7px;padding:10px 0 4px;background:white;box-shadow:0 -5px 12px white;z-index:1}
+#voiceForm #qwenFields .inline select{max-width:70%}

@@ -1,0 +1,94 @@
+/* Daily report dialog. Other dialogs share the modal element. */
+dialog.compactDigest{
+ background:linear-gradient(156deg,#edf5ff 0,#f6f9ff 64px,white 162px);
+ border-radius:24px;
+}
+.compactDigest .modalTop{padding-top:16px;padding-bottom:8px}
+.compactDigest .modalTop h2{font-size:21px;line-height:1.4;gap:12px;color:#203352}
+.compactDigest .modalTop small{
+ display:block;font-size:12px;margin-top:4px;color:#65758e;letter-spacing:0;
+}
+.compactDigest .reportKitten{
+ width:64px;height:64px;object-fit:contain;
+ filter:drop-shadow(0 3px 3px #b48b571f);
+}
+.compactDigest .modalTop .icon{background:#fff;color:#677896;flex:none}
+.compactDigest .modalTop .icon:hover{color:var(--blue)}
+.compactDigest .digestActions{margin:3px 0 16px}
+.compactDigest .digestActions .subtle{background:#e8f0ff;color:#275ccb}
+.compactDigest .digestActions .subtle:hover{background:#dbe9ff}
+.compactDigest .digestActions button:disabled{opacity:.58;cursor:progress}
+.compactDigest .reportPoints{
+ display:grid;gap:8px;list-style:none;padding:0;margin:0 0 12px;
+}
+.reportPoints li{
+ --accent:#396be3;--tint:#e2ecff;--wash:#f2f7ff;
+ display:flex;align-items:center;gap:13px;padding:12px 16px 12px 12px;
+ border-radius:16px;background:var(--wash);color:#293b54;
+ font-size:15px;line-height:1.58;overflow-wrap:anywhere;
+}
+.reportPoints li:nth-child(2){--accent:#0f806b;--tint:#d6f3ea;--wash:#eefaf6}
+.reportPoints li:nth-child(3){--accent:#ae5b26;--tint:#ffead6;--wash:#fff7ef}
+.reportPoints li>span{
+ flex:none;width:34px;height:34px;display:grid;place-items:center;
+ border-radius:12px;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;
+ color:var(--accent);background:var(--tint);
+}
+.compactDigest .reportLabel{
+ font-size:13px;font-weight:600;color:#6a7a91;letter-spacing:.06em;padding:7px 0 5px;
+}
+.compactDigest details{border-bottom:1px solid var(--line)}
+.compactDigest summary{
+ display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px;
+ color:#34445e;font-weight:550;list-style:none;user-select:none;
+}
+.compactDigest summary::-webkit-details-marker{display:none}
+.compactDigest summary span{
+ font-size:12px;color:#687892;margin-left:auto;font-weight:400;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;
+}
+.compactDigest summary svg{color:#6585ba}
+.compactDigest summary svg:last-child{color:#8391a6}
+.compactDigest summary:hover,.compactDigest details[open]>summary{color:var(--blue)}
+.compactDigest details[open]>summary svg:last-child{transform:rotate(180deg)}
+.compactDigest summary:focus-visible{outline:2px solid #8eb6ff;border-radius:6px}
+.compactDigest [data-group="todo"] summary svg:first-child{color:#13997b}
+.compactDigest [data-group="todo"] .moreLink{margin:8px 0 12px}
+.compactDigest .reportStatus summary{display:none}
+.compactDigest .machine,.compactDigest .briefStat{margin:2px 0 12px}
+.compactDigest .brief{padding:13px 6px}
+.compactDigest .brief>div{min-width:0}
+.compactDigest .brief small{color:#687892;overflow-wrap:anywhere}
+.compactDigest .brief strong{font-size:15px}
+.compactDigest .brief p{font-size:13px}
+.compactDigest .reportDates{font-size:11px;line-height:1.65;color:#71819b;margin:12px 0 0}
+@media(max-width:540px){
+ .compactDigest .modalTop{padding:13px 12px 8px 15px}
+ .compactDigest .modalTop h2{font-size:18px;gap:7px}
+ .compactDigest .reportKitten{width:48px;height:48px}
+ .compactDigest .modalTop small{font-size:11px}
+ .compactDigest .modalContent{padding:2px 15px 18px}
+ .compactDigest .digestActions{gap:6px;margin:6px 0 13px}
+ .compactDigest .digestActions button{gap:4px;flex:1;font-size:12px;padding:0 6px;min-height:38px}
+ .compactDigest .reportPoints li{font-size:14px;gap:10px;padding:10px 12px 10px 9px}
+ .compactDigest .reportPoints li>span{width:27px;height:27px;font-size:12px;border-radius:9px}
+ .compactDigest summary{min-height:44px}
+}
+@media(max-width:390px){
+ .compactDigest .digestActions [data-act="nav"] svg,
+ .compactDigest .digestActions [data-act="rebuild"] svg{display:none}
+}
+@media(max-width:348px){
+ .compactDigest .digestActions button{flex:1 1 40%}
+ .compactDigest .modalTop small{font-size:10px}
+ .compactDigest .reportKitten{width:40px;height:40px}
+}
+
+.fundCard{border:1px solid #f3dfbb;border-radius:15px;background:#fffaef;padding:11px 14px;margin:0 0 12px;font-size:13px;color:#5b472a}
+.fundCard>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.fundCard .moreLink{font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;width:auto;margin:0;padding:3px}
+.fundCard p{font-size:13px;line-height:1.6;margin:3px 0;color:#715839}
+.fundCard details{margin-top:7px}
+.fundCard summary{cursor:pointer;color:#915317;display:flex;align-items:center;gap:6px}
+.fundCard ol{padding-left:20px;line-height:1.7;overflow-wrap:anywhere}
+.fundCard li+li{margin-top:6px}

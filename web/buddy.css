@@ -1,0 +1,44 @@
+.floatChat{margin:0;overflow:hidden;background:transparent}
+dialog.buddyDialog{width:min(366px,95vw);background:transparent;max-height:96dvh}
+#buddy,#buddy *{box-sizing:border-box}
+#buddy{font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;gap:11px;height:min(396px,96dvh);width:100%;padding:14px 17px 11px;border-radius:22px;background:linear-gradient(150deg,#fff2d8 0%,#fffaf2 25%,#f5faff 58%,#e8f4ff);border:1px solid #fff;color:#253854;text-align:left;overflow:auto}
+.floatChat #buddy{height:100dvh}
+#buddy [hidden]{display:none!important}
+#buddy button,#buddy input{appearance:none;font:inherit;border:0;background:none;margin:0;padding:0;color:inherit;outline-offset:2px}
+#buddy button{display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-size:13px;font-weight:550;min-width:29px;height:29px;border-radius:10px;transition:background .18s;color:#566b85}
+#buddy button:disabled{opacity:.55;cursor:default}
+#buddy button:hover{background:#ffffffc9;color:#2469e8}
+#buddy button:active{transform:scale(.96)}
+#buddy header,#buddy form,#buddy footer,.buddyChoices,.buddyLinks{display:flex;align-items:center;gap:5px}
+#buddy header{margin-bottom:-3px}
+#buddy header>div{margin-right:auto}
+#buddy header strong{font-size:17px;letter-spacing:1px}
+#buddy header small{color:#697991;display:block;font-size:11.5px}
+#buddy header button:first-child{width:53px;height:53px;background:none;margin-right:4px}
+#buddy img{width:100%}
+.buddyTalk{border-radius:6px 19px 19px;background:#fff;box-shadow:0 3px 15px #617fbb0e;border:1px solid #eef1f5;padding:13px 15px 8px;overflow:auto;flex:1;min-height:107px;display:flex;flex-direction:column}
+.buddyTalk p{white-space:pre-wrap;line-height:1.62;margin:0 0 4px;overflow-wrap:anywhere;font-size:14px}
+.buddyLinks{color:#3171eb;margin-top:auto;justify-content:flex-end}
+#buddy .buddyLinks button{color:#326bd7;font-size:12.5px}
+#buddy .buddyLinks button:first-child{margin-right:auto}
+#buddy .buddyLinks button:hover{background:#eff6ff}
+#buddy .buddyChoices{justify-content:space-between;gap:7px}
+#buddy .buddyChoices button{flex:1;height:34px;border-radius:18px;color:#355d92;background:#ffffffc9;border:1px solid #dbe7f6;white-space:nowrap}
+#buddy .buddyChoices button:hover{background:#ebf3ff;border-color:#adc7fa}
+#buddy .buddyChoices svg{color:#397bf2}
+#buddy form{padding:5px 6px;background:#fff;border:1px solid #c9d9f2;border-radius:20px;min-height:45px}
+#buddy form:focus-within{border-color:#6ba6fc;box-shadow:0 0 0 3px #6ba6fc1c}
+#buddy form button{width:32px;height:32px;border-radius:50%;flex:none}
+#buddy input{flex:1;min-width:0;font-size:14px;padding:0 3px;outline:none}
+#buddy input::placeholder{color:#8295ad}
+#buddy form button[type=submit]{background:#3878f5;color:white}
+#buddy form button.hearing{background:#ffe4dc;color:#e65f52}
+#buddy footer{justify-content:space-between;font-size:11.5px;color:#687e9a;margin:-6px 0 -4px;min-height:22px}
+#buddy footer button{font-size:12px;white-space:nowrap;color:#2864ca}
+@media(max-width:368px){#buddy{padding-inline:10px}#buddy .buddyChoices button{font-size:12px}#buddy footer{font-size:10px}}
+
+.buddySent{align-self:flex-end;max-width:92%;padding:5px 10px;margin:0 0 7px;background:#eaf2ff;color:#224e8f;border-radius:14px 14px 3px 14px;overflow-wrap:anywhere;font-size:13px;flex:none}
+.buddyTalk[aria-busy=true] p{color:#4468a5}
+#buddy footer span{line-height:1.3;overflow-wrap:anywhere}
+#buddy .buddyTalk>p{flex:none}
+#buddy header small{max-width:163px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

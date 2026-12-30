@@ -1,0 +1,37 @@
+name: Test personalAgent
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Go, Swift, web scripts and both desktop builds
+        run: bash scripts/check.sh
+      - name: Set up Chromium for offline UI tests
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install chromium --only-shell
+          echo "HEADLESS_SHELL=$(find "$HOME/Library/Caches/ms-playwright" -type f \( -name 'chrome-headless-shell' -o -name 'headless_shell' \) -print -quit)" >> "$GITHUB_ENV"
+      - name: Exercise the daily report and the studio with simulated services
+        run: |
+          test -x "$HEADLESS_SHELL"
+          node scripts/test-ui.cjs
+          node scripts/test-studio.cjs

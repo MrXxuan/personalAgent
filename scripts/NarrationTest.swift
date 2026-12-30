@@ -1,0 +1,103 @@
+import AVFoundation
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
+
+@main
+struct NarrationTest {
+    static func jpeg() -> String {
+        let ctx = CGContext(data:nil,width:960,height:540,bitsPerComponent:8,bytesPerRow:0,
+                            space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue)!
+        ctx.setFillColor(red:0.7,green:0.4,blue:0.3,alpha:1)
+        ctx.fill(CGRect(x:0,y:0,width:960,height:540))
+        let data = NSMutableData()
+        let writer = CGImageDestinationCreateWithData(data,UTType.jpeg.identifier as CFString,1,nil)!
+        CGImageDestinationAddImage(writer,ctx.makeImage()!,nil)
+        precondition(CGImageDestinationFinalize(writer))
+        return (data as Data).base64EncodedString()
+    }
+
+    static func main() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        try FileManager.default.createDirectory(at:root,withIntermediateDirectories:false)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let f = root.appendingPathComponent("studio.mp4")
+        let unavailable = StudioNarrator(script:nil,root:root)
+        for invalid in ["[]", #"["只有一段"]"#, #"["一",""]"#, #"["一","二","三","四","五","六","七"]"#] {
+            precondition((try? unavailable.synthesize(voice:"system",json:invalid)) == nil)
+        }
+        let tone: [Float] = (0..<12_000).map { 0.3 * sin(Float($0) * 0.1) }
+        let test = try StudioNarration(clips:[tone,tone+tone+tone],voice:"test")
+        precondition(test.durations == [1,2] && test.samples.count == 72_000)
+        precondition((try? StudioNarration(clips:[tone,[0]],voice:"test")) == nil)
+        precondition((try? StudioMovie(url:f,seconds:2,narration:test)) == nil)
+        precondition((try? StudioMovie(url:f,seconds:31)) == nil)
+        let movie = try StudioMovie(url:f,seconds:3,narration:test)
+        movie.cancel()
+        let contents = try FileManager.default.contentsOfDirectory(atPath:root.path)
+        precondition(contents.isEmpty)
+        try await verify(test, file:f)
+
+        // CI does not require any installed voices, downloaded models or an audio device.
+        if let choice = ProcessInfo.processInfo.environment["TEST_STUDIO_NARRATION"] {
+            let json = #"["今天介绍一篇论文。","我们来看主要结果。"]"#
+            let worker = choice == "fallback" ? unavailable :
+                StudioNarrator(script:URL(fileURLWithPath:"mac/qwen_worker.py"))
+            let speech = try worker.synthesize(voice:choice == "fallback" ? "qwen:Serena" : choice,json:json)
+            precondition(speech.voice == (choice == "fallback" ? "system" : choice))
+            try await verify(speech,file:root.appendingPathComponent("spoken.mp4"))
+        }
+    }
+
+    static func verify(_ track: StudioNarration, file: URL) async throws {
+        let seconds = track.durations.reduce(0,+)
+        let movie = try StudioMovie(url:file,seconds:seconds,narration:track)
+        let frame = jpeg()
+        for n in 0..<(seconds*24) {
+            try autoreleasepool { try movie.append(index:String(n),jpeg:frame) }
+        }
+        let done = DispatchSemaphore(value:0)
+        try movie.finish { done.signal() }
+        precondition(done.wait(timeout:.now()+20) == .success)
+        try movie.publish()
+        let asset = AVURLAsset(url:file)
+        let duration = try await asset.load(.duration)
+        let video = try await asset.loadTracks(withMediaType:.video).first!
+        let audio = try await asset.loadTracks(withMediaType:.audio).first!
+        let fps = try await video.load(.nominalFrameRate)
+        let size = try await video.load(.naturalSize)
+        let videoFormat = try await video.load(.formatDescriptions).first!
+        let audioFormat = try await audio.load(.formatDescriptions).first!
+        precondition(fps == 24 && size == CGSize(width:960,height:540))
+        precondition(CMFormatDescriptionGetMediaSubType(videoFormat) == kCMVideoCodecType_H264)
+        precondition(CMFormatDescriptionGetMediaSubType(audioFormat) == kAudioFormatMPEG4AAC)
+        precondition(abs(duration.seconds - Double(seconds)) < 0.05)
+
+        // Verify actual decoded samples in each scene, without playback.
+        let reader = try AVAssetReader(asset:asset)
+        let output = AVAssetReaderTrackOutput(track:audio,outputSettings:[
+            AVFormatIDKey:kAudioFormatLinearPCM, AVLinearPCMBitDepthKey:32, AVLinearPCMIsFloatKey:true
+        ])
+        reader.add(output)
+        precondition(reader.startReading())
+        var pcm = [Float]()
+        while let sample = output.copyNextSampleBuffer(), let block = sample.dataBuffer {
+            let n = CMBlockBufferGetDataLength(block)
+            var chunk = [Float](repeating:0,count:n/4)
+            let status = chunk.withUnsafeMutableBytes { bytes in
+                CMBlockBufferCopyDataBytes(block,atOffset:0,dataLength:n,destination:bytes.baseAddress!)
+            }
+            precondition(status == noErr)
+            pcm.append(contentsOf:chunk)
+        }
+        precondition(reader.status == .completed)
+        precondition(abs(pcm.count - track.samples.count) <= 1024)
+        var offset = 0
+        for duration in track.durations {
+            let next = offset + duration * StudioNarration.rate
+            precondition(pcm[offset..<min(next,pcm.count)].contains { abs($0) > 0.001 })
+            offset = next
+        }
+        print("PASS",track.voice,track.durations,"960x540 H.264 24 fps, decoded AAC samples",pcm.count)
+    }
+}

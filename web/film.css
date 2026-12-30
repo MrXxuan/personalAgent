@@ -1,0 +1,40 @@
+.filmMain{min-width:0;display:grid;gap:18px}
+.film .skGrid{grid-template-columns:minmax(0,1fr) clamp(290px,26vw,355px)}
+#filmBlank{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;color:white;background:radial-gradient(circle at 75% 20%,#245775 0,#132845 60%,#151e36)}
+#filmBlank svg{color:#70dcca}
+#filmBlank strong{font-size:clamp(16px,2vw,24px)}
+#filmBlank span{font-size:13px;color:#c7d6e8}
+.filmSub,.filmImports{margin:14px 0 8px;color:var(--dim);font-size:13px}
+.filmSub button,#filmModel{color:var(--blue)}
+.film .skForm #filmPapers{width:100%;text-overflow:ellipsis;height:40px}
+.film .skForm #filmText{min-height:160px;resize:vertical;font-size:13px}
+.film .skExports select{font-size:13px;padding:6px}
+#filmSources{display:grid;gap:6px;margin:12px 0}
+#filmSources button{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-align:left;font-size:12px;color:#486ba7}
+#filmGenerate{margin-top:9px}
+#filmModel{margin:11px 0 0}
+#filmConsent{background:#fff5df;border:1px solid #fae4b9;border-radius:12px;margin-top:10px;padding:12px}
+#filmConsent p{color:#765421;margin-top:0}
+#filmConsent button{font-size:13px;padding:0 12px}
+.sceneSteps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sceneSteps button,.filmScene button{border-radius:9px;padding:5px 10px;background:#f1f5fc;color:#546782;font-size:12px}
+.sceneSteps button[aria-pressed=true],.filmScene button:hover{background:#e4edff;color:#215ee2}
+.filmScene{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
+.filmHint{color:#77859b;font-size:12px;margin-top:12px}
+.filmScene input,.filmScript{margin-top:8px;background:#fafbff;border:1px solid #e4eaf4;display:block;width:100%;padding:10px 12px;outline:none;font:inherit;color:var(--ink);border-radius:10px;resize:vertical}
+.filmScript{min-height:72px;line-height:1.75}
+.filmScene input:focus,.filmScript:focus{border-color:#7399f0}
+.filmScene input{font-weight:600}
+@media(max-width:1060px){
+ .film .skGrid{grid-template-columns:1fr}
+ .filmMain{display:contents}
+ .film #filmEditor{order:3}
+ .film .skForm{order:2}
+}
+@media(max-width:720px){
+ .skSwitch{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #filmBlank{gap:4px}
+ #filmBlank span{font-size:11px}
+ .film .skExports{gap:5px}
+ .film .skExports .primary{padding:0 8px}
+}
